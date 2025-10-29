@@ -1,0 +1,54 @@
+{% extends 'base.html' %} {% block title %}{{super()}} - Profile Admin {%
+endblock %} {% block content %}
+
+<a href="{{ url_for('admin_profiles_appendbake') }}">Append to Bake</a>
+<a href="{{ url_for('admin_profiles_deleteFirst') }}">Remove first</a>
+
+<div class="container">
+  <h1>All Orders</h1>
+
+  {% if error %}
+  <p class="error">{{error}}</p>
+  {% endif %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Chickenbake</th>
+        <th>Comment</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Date</th>
+        <th>Edit</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for profile in profiles %}
+      <tr>
+        <td>{{ profile.id }}</td>
+        <td>{{ "Yes" if profile.yum else "No" }}</td>
+        <td>{{ profile.bake or '-' }}</td>
+        <td>{{ profile.food or '-' }}</td>
+        <td>{{ profile.num or '-' }}</td>
+        <td>
+          {{ profile.created_at.strftime('%m/%d %H:%M') if profile.created_at
+          else '-' }}
+        </td>
+        <td>
+          <div>
+            <a
+              href="{{url_for('admin_profiles_edit')}}?profileId={{profile.id}}"
+              ><button>Edit</button></a
+            >
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if not profiles %}
+  <p class="text-muted">No Bueno</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,25 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>{% block title %}Flask Date App{% endblock %}</title>
-    <!-- Main stylesheet (put here so all pages inherit it) -->
-    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
-    <!-- Extra head content can be added by child templates -->
-    {% block extra_head %}{% endblock %}
+  <title>Checkpoint Project</title>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-<!-- Site header (shared) -->
-    <header>
-    <h1>Welcome!</h1>
-    </header>
-    <!-- Page-specific content will go here -->
-    <main>
-        {% block content %}{% endblock %}
-    </main>
-    <!-- Shared footer -->
-    <footer>
-        <p>Demo app — Flask + Jinja – CWEB1116</p>
-    </footer>
+  <nav>
+    <a class="nav-link" href="{{ url_for('main') }}">Home</a>
+    <a class="nav-link" href="{{ url_for('admin') }}">Admin</a>
+  </nav>
+  <header>
+    <h1></h1>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>&copy; 2025 Chicken Bake Inc.</p>
+  </footer>
 </body>
+</html>

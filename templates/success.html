@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="success">Order Successful!</h2>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% else %}
+
+<div>
+    <h3>Your Profile Information:</h3>
+    <p><strong>Hungry?:</strong> {{ yum }}</p>
+    <p><strong>Comments:</strong> {{ bake }}</p>
+    <p><strong>Chicken Bake?:</strong> {{ food }}</p>
+    <p><strong># of Chicken Bakes:</strong> {{ num }}</p>
+</div>
+{% endif %}
+
+<a href="{{ url_for('main') }}">More Chicken Bake?</a>
+{% endblock %}
